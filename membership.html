@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership — Khodadadi Iron &amp; Fitness</title>
+  <meta name="description" content="Choose a Khodadadi Iron &amp; Fitness membership plan. Flexible options for every level, with no long-term contracts required.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            iron: { 50:'#f4f4f4', 100:'#e8e8e8', 200:'#d0d0d0', 500:'#6b6b6b', 700:'#3d3d3d', 900:'#1a1a1a' },
+            gold: { 400:'#f0c040', 500:'#d4a017', 600:'#b8860b' }
+          },
+          fontFamily: { display: ['Georgia','serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-iron-900 text-white">
+
+  <!-- Header / Navigation -->
+  <header class="bg-iron-900 border-b border-iron-700 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded bg-gold-500 flex items-center justify-center font-bold text-iron-900 text-lg">K</div>
+        <div>
+          <div class="font-display font-bold text-lg leading-tight text-white">Khodadadi</div>
+          <div class="text-xs text-gold-400 tracking-widest uppercase">Iron &amp; Fitness</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-iron-200 hover:text-gold-400 transition-colors text-sm tracking-wide">Home</a>
+        <a href="schedule.html" class="text-iron-200 hover:text-gold-400 transition-colors text-sm tracking-wide">Schedule</a>
+        <a href="trainers.html" class="text-iron-200 hover:text-gold-400 transition-colors text-sm tracking-wide">Trainers</a>
+        <a href="membership.html" aria-current="page" class="text-gold-400 font-semibold text-sm tracking-wide">Membership</a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col gap-1.5 p-2"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar1"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar3"></span>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-iron-700 bg-iron-900">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
+        <a href="index.html" class="text-iron-200 hover:text-gold-400 transition-colors text-sm tracking-wide">Home</a>
+        <a href="schedule.html" class="text-iron-200 hover:text-gold-400 transition-colors text-sm tracking-wide">Schedule</a>
+        <a href="trainers.html" class="text-iron-200 hover:text-gold-400 transition-colors text-sm tracking-wide">Trainers</a>
+        <a href="membership.html" aria-current="page" class="text-gold-400 font-semibold text-sm tracking-wide">Membership</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Page Header -->
+    <section class="bg-iron-700 border-b border-iron-500 py-14 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-3">Membership Plans</h1>
+        <p class="text-iron-200 text-lg">No contracts. Cancel anytime. Start training today.</p>
+      </div>
+    </section>
+
+    <!-- Membership Tier Cards -->
+    <section class="py-16 px-6" id="plans" aria-labelledby="plans-heading">
+      <div class="max-w-6xl mx-auto">
+        <h2 id="plans-heading" class="sr-only">Available Membership Plans</h2>
+        <div id="membership-grid" class="grid md:grid-cols-3 gap-8">
+          <!-- Tier cards are injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cost Calculator -->
+    <section class="bg-iron-700 border-y border-iron-500 py-16 px-6" id="calculator" aria-labelledby="calc-heading">
+      <div class="max-w-2xl mx-auto">
+        <h2 id="calc-heading" class="font-display text-3xl font-bold mb-2">Cost Calculator</h2>
+        <p class="text-iron-200 mb-8">See how much you'll save with a longer commitment.</p>
+
+        <div class="bg-iron-900 rounded-xl p-8 border border-iron-500">
+          <div class="grid sm:grid-cols-2 gap-6 mb-6">
+
+            <div>
+              <label for="calc-plan" class="block text-sm font-semibold text-iron-200 mb-2">Membership Plan</label>
+              <select
+                id="calc-plan"
+                class="w-full bg-iron-700 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+              >
+                <option value="">-- Select a plan --</option>
+                <!-- Options injected by JavaScript -->
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-months" class="block text-sm font-semibold text-iron-200 mb-2">Commitment Length</label>
+              <select
+                id="calc-months"
+                class="w-full bg-iron-700 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+              >
+                <option value="1">Month-to-Month</option>
+                <option value="3">3 Months (5% off)</option>
+                <option value="6">6 Months (10% off)</option>
+                <option value="12">12 Months (15% off)</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Calculator Output -->
+          <div id="calc-output" class="hidden border-t border-iron-500 pt-6">
+            <div class="grid sm:grid-cols-3 gap-4 text-center">
+              <div>
+                <div class="text-sm text-iron-200 mb-1 uppercase tracking-wide">Monthly Rate</div>
+                <div id="calc-monthly" class="text-2xl font-bold text-white">—</div>
+              </div>
+              <div>
+                <div class="text-sm text-iron-200 mb-1 uppercase tracking-wide">Discount</div>
+                <div id="calc-discount" class="text-2xl font-bold text-gold-400">—</div>
+              </div>
+              <div>
+                <div class="text-sm text-iron-200 mb-1 uppercase tracking-wide">Total Cost</div>
+                <div id="calc-total" class="text-2xl font-bold text-white">—</div>
+              </div>
+            </div>
+          </div>
+
+          <p id="calc-prompt" class="text-center text-iron-500 text-sm pt-4">Select a plan above to see your pricing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-Up Form -->
+    <section class="py-16 px-6" id="signup" aria-labelledby="signup-heading">
+      <div class="max-w-2xl mx-auto">
+        <h2 id="signup-heading" class="font-display text-3xl font-bold mb-2">Sign Up</h2>
+        <p class="text-iron-200 mb-8">Ready to get started? Fill out the form and we'll be in touch within 24 hours.</p>
+
+        <!-- Confirmation message (hidden until form submitted — A-rank: also shown on load if localStorage has data) -->
+        <div id="signup-confirmation" class="hidden bg-iron-700 border border-gold-500 rounded-xl p-8 text-center mb-8">
+          <div class="mb-4 text-gold-400 flex justify-center"><i data-lucide="dumbbell" class="w-12 h-12"></i></div>
+          <h3 class="font-display text-2xl font-bold text-gold-400 mb-2">Welcome to the Iron Family!</h3>
+          <p class="text-iron-200" id="confirmation-text">
+            Your request has been submitted. We'll contact you within 24 hours to get you started.
+          </p>
+          <button id="reset-form-btn" class="mt-6 text-sm text-iron-500 hover:text-iron-200 underline transition-colors">
+            Submit another request
+          </button>
+        </div>
+
+        <!-- The form itself -->
+        <form id="signup-form" class="bg-iron-700 rounded-xl p-8 border border-iron-500 space-y-6" novalidate>
+
+          <fieldset>
+            <legend class="font-semibold text-white mb-4">Personal Information</legend>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="signup-firstname" class="block text-sm text-iron-200 mb-1">First Name <span class="text-gold-400">*</span></label>
+                <input
+                  type="text"
+                  id="signup-firstname"
+                  name="firstname"
+                  required
+                  autocomplete="given-name"
+                  class="w-full bg-iron-900 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+                >
+                <p class="error-msg hidden text-red-400 text-xs mt-1" data-for="signup-firstname">Please enter your first name.</p>
+              </div>
+              <div>
+                <label for="signup-lastname" class="block text-sm text-iron-200 mb-1">Last Name <span class="text-gold-400">*</span></label>
+                <input
+                  type="text"
+                  id="signup-lastname"
+                  name="lastname"
+                  required
+                  autocomplete="family-name"
+                  class="w-full bg-iron-900 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+                >
+                <p class="error-msg hidden text-red-400 text-xs mt-1" data-for="signup-lastname">Please enter your last name.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="signup-email" class="block text-sm text-iron-200 mb-1">Email <span class="text-gold-400">*</span></label>
+              <input
+                type="email"
+                id="signup-email"
+                name="email"
+                required
+                autocomplete="email"
+                class="w-full bg-iron-900 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+              >
+              <p class="error-msg hidden text-red-400 text-xs mt-1" data-for="signup-email">Please enter a valid email address.</p>
+            </div>
+            <div>
+              <label for="signup-phone" class="block text-sm text-iron-200 mb-1">Phone</label>
+              <input
+                type="tel"
+                id="signup-phone"
+                name="phone"
+                autocomplete="tel"
+                class="w-full bg-iron-900 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="signup-plan" class="block text-sm text-iron-200 mb-1">Interested Membership Plan <span class="text-gold-400">*</span></label>
+            <select
+              id="signup-plan"
+              name="plan"
+              required
+              class="w-full bg-iron-900 border border-iron-500 text-white rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400"
+            >
+              <option value="">-- Select a plan --</option>
+              <!-- Options injected by JavaScript -->
+            </select>
+            <p class="error-msg hidden text-red-400 text-xs mt-1" data-for="signup-plan">Please select a membership plan.</p>
+          </div>
+
+          <div>
+            <label for="signup-goals" class="block text-sm text-iron-200 mb-1">Training Goals</label>
+            <textarea
+              id="signup-goals"
+              name="goals"
+              rows="3"
+              placeholder="Tell us what you're working toward..."
+              class="w-full bg-iron-900 border border-iron-500 text-white placeholder-iron-500 rounded px-3 py-2 text-sm focus:outline-none focus:border-gold-400 resize-none"
+            ></textarea>
+          </div>
+
+          <div id="form-error-summary" class="hidden bg-red-900/30 border border-red-500 rounded p-4 text-red-300 text-sm">
+            Please fix the errors above before submitting.
+          </div>
+
+          <button
+            type="submit"
+            id="signup-submit"
+            class="w-full bg-gold-500 hover:bg-gold-600 text-iron-900 font-bold text-base py-3 rounded transition-colors"
+          >
+            Submit Sign-Up Request
+          </button>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-iron-900 border-t border-iron-700 py-12 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center font-bold text-iron-900">K</div>
+          <span class="font-display font-bold text-white">Khodadadi Iron &amp; Fitness</span>
+        </div>
+        <p class="text-iron-200 text-sm leading-relaxed">Owned and operated by Dr. Touraj Khodadadi — competitor, coach, and lifelong iron athlete.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3 class="font-semibold text-white mb-4 text-sm uppercase tracking-wide">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="text-iron-200 hover:text-gold-400 text-sm transition-colors">Home</a></li>
+          <li><a href="schedule.html" class="text-iron-200 hover:text-gold-400 text-sm transition-colors">Schedule</a></li>
+          <li><a href="trainers.html" class="text-iron-200 hover:text-gold-400 text-sm transition-colors">Trainers</a></li>
+          <li><a href="membership.html" class="text-iron-200 hover:text-gold-400 text-sm transition-colors">Membership</a></li>
+        </ul>
+      </nav>
+      <address class="not-italic">
+        <h3 class="font-semibold text-white mb-4 text-sm uppercase tracking-wide">Find Us</h3>
+        <p class="text-iron-200 text-sm leading-relaxed">4211 Iron Works Blvd<br>Suite 100<br>Tallahassee, FL 32301</p>
+        <p class="text-iron-200 text-sm mt-3">
+          <a href="tel:+18505550182" class="hover:text-gold-400 transition-colors">(850) 555-0182</a><br>
+          <a href="mailto:info@khodadadigym.com" class="hover:text-gold-400 transition-colors">info@khodadadigym.com</a>
+        </p>
+      </address>
+    </div>
+    <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-iron-700 text-center text-iron-500 text-xs">
+      &copy; 2025 Khodadadi Iron &amp; Fitness. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+</body>
+</html>
